@@ -1,0 +1,1 @@
+model ที่ใช้ Run ใน Streamlit อยู่ใน โฟลเดอร์ model
