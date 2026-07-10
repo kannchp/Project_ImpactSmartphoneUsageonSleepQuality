@@ -5,7 +5,8 @@ import pandas as pd
 import torch
 import torch.nn as nn
 from scipy.stats.mstats import winsorize
-
+from pathlib import Path
+BASE_DIR = Path(__file__).parent
 # ==================== PAGE CONFIG ====================
 st.set_page_config(
     page_title="Sleep & Screen Time Predictor",
@@ -93,15 +94,15 @@ class RRCModel(nn.Module):
 @st.cache_resource
 def load_models():
     try:
-        pipeline  = joblib.load("sleep_data_pipeline.joblib")
-        lgbm      = joblib.load("base_lgbm.joblib")
-        svm       = joblib.load("base_svm.joblib")
-        meta      = joblib.load("final_meta_learner.joblib")
-        le        = joblib.load("target_label_encoder.joblib")
+        pipeline  = joblib.load(BASE_DIR / "sleep_data_pipeline.joblib")
+        lgbm      = joblib.load(BASE_DIR / "base_lgbm.joblib")
+        svm       = joblib.load(BASE_DIR / "base_svm.joblib")
+        meta      = joblib.load(BASE_DIR / "final_meta_learner.joblib")
+        le        = joblib.load(BASE_DIR / "target_label_encoder.joblib")
 
         # Load RRC (PyTorch)
         rrc = RRCModel()
-        rrc.load_state_dict(torch.load("base_rrc_weights.pth", map_location="cpu"))
+        rrc.load_state_dict(torch.load(BASE_DIR / "base_rrc_weights.pth", map_location="cpu"))
         rrc.eval()
 
         return pipeline, lgbm, svm, rrc, meta, le
