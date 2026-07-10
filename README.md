@@ -2,6 +2,22 @@
 # 🌙 Sleep & Screen Time Impact Predictor
 **การวิเคราะห์และพยากรณ์ผลกระทบของการใช้มือถือต่อคุณภาพการนอน ด้วย Machine Learning Ensemble**
 
+## 🌐 Live Demo
+
+👉 **ทดลองใช้งานได้ที่:**  
+https://projectimpactsmartphoneusageonsleepquality-vxig4sfjs4mbsnvgbww.streamlit.app
+
+หรือคลิกที่ลิงก์ด้านล่าง
+
+[🚀 Open Streamlit App](https://projectimpactsmartphoneusageonsleepquality-vxig4sfjs4mbsnvgbww.streamlit.app)
+
+## Installation
+
+```bash
+cd 05deploy
+pip install -r requirements.txt
+streamlit run streamlit_appsleep.py
+```
 ---
 
 ## 1. ภาพรวมโปรเจกต์ (Project Overview)
